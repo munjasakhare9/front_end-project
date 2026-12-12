@@ -5,6 +5,14 @@ function redirectToViewStudent() {
 function redirectToaddStudent() {
   window.location.href = "addStudent.html";
 }
+
+function redirectToUpdateStudent() {
+  window.location.href = "view-student.html";
+}
+
+function redirectToDeleteStudent() {
+  window.location.href = "view-student.html";
+}
 document.getElementById("year").textContent = new Date().getFullYear();
 
 document.querySelector(".action-grid").addEventListener("click", (e) => {
@@ -20,9 +28,11 @@ document.querySelector(".action-grid").addEventListener("click", (e) => {
       redirectToViewStudent();
       break;
     case "update":
-      /* ... */ break;
+      redirectToUpdateStudent();
+      break;
     case "delete":
-      /* ... */ break;
+      redirectToDeleteStudent();
+      break;
     case "find":
       /* ... */ break;
   }
