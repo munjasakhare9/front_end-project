@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Update Student</title>
+    <link rel="stylesheet" href="update-student.css" />
+  </head>
+  <body>
+    <h1>Update Student</h1>
+
+    <form onsubmit="updateStudent(event)">
+      <label for="id">Id : </label>
+      <input
+        type="text"
+        name="id"
+        placeholder="Enter your id"
+        id="id"
+        readonly="true"
+      />
+      <br /><br />
+
+      <label for="name">Name : </label>
+      <input type="text" name="name" placeholder="Enter your name" id="name" />
+
+      <br /><br />
+      <label for="city">City : </label>
+      <input type="text" name="city" placeholder="Enter your city" id="city" />
+
+      <br /><br />
+      <label for="percentage">Percentage : </label>
+      <input
+        type="text"
+        name="percentage"
+        placeholder="Enter your percentage"
+        id="percentage"
+      />
+      <br /><br />
+      <input type="submit" name="submit" value="Update" />
+    </form>
+
+    <script src="update-student.js"></script>
+  </body>
+</html>

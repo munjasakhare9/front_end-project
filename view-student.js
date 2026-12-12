@@ -18,8 +18,9 @@ async function fetchStudent() {
           <td>${student.name}</td>
           <td>${student.city}</td>
           <td>${student.percentage}</td>
-          <td id="deleteContainer">
+          <td id="Container">
           <button onclick="deleteStudent(${student.id})">Delete</button>
+          <button id="update" onclick="updateStudent(${student.id}, '${student.name}', '${student.city}', ${student.percentage})">Update</button>
           </td>
         `;
 
@@ -48,4 +49,8 @@ async function deleteStudent(id) {
   } catch (error) {
     console.log("Error while deleting student:", error);
   }
+}
+
+function updateStudent(id, name, city, percentage) {
+  window.location.href = `update-student.html?id=${id}&name=${name}&city=${city}&percentage=${percentage}`;
 }

@@ -42,20 +42,31 @@ tr:hover {
     text-decoration: underline;
 }
 
-#deleteContainer {
+#Container {
     display: flex;
     flex-direction: row;
-    justify-content: center;
+    justify-content: space-evenly;
     align-items: center;
     box-sizing: border-box;
     border: none;
+    flex-wrap: wrap;
 }
 
-#deleteContainer button {
+#Container button {
     width: 100px;
     height: 30px;
     border: 2px solid blueviolet;
-    background-color: red;
+    background-color: rgb(245, 44, 26);
+    border-radius: 5px;
+    transition: transform 0.2s ease;
+    cursor: pointer;
+}
+
+#Container #update {
+    width: 100px;
+    height: 30px;
+    border: 2px solid blueviolet;
+    background-color: rgb(36, 177, 8);
     border-radius: 5px;
     transition: transform 0.2s ease;
     cursor: pointer;

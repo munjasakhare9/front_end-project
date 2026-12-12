@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Add Student</title>
     <link rel="stylesheet" href="addStudent.css" />
   </head>
   <body>
@@ -12,11 +12,25 @@
     <!-- action="http://localhost:9500/addStudent" method="post" -->
     <form onsubmit="handleSubmit(event)">
       <label for="name">Name : </label>
-      <input type="text" name="name" placeholder="Enter your name" id="name" />
+      <input
+        type="text"
+        name="name"
+        placeholder="Enter your name"
+        id="name"
+        required
+        pattern="[A-Za-z ]+"
+        title="Please enter only letters and spaces."
+      />
 
       <br /><br />
       <label for="city">City : </label>
-      <input type="text" name="city" placeholder="Enter your city" id="city" />
+      <input
+        type="text"
+        name="city"
+        placeholder="Enter your city"
+        id="city"
+        required
+      />
 
       <br /><br />
       <label for="percentage">Percentage : </label>
@@ -25,10 +39,14 @@
         name="percentage"
         placeholder="Enter your percentage"
         id="percentage"
+        min="0"
+        max="100"
+        step="0.01"
       />
       <br /><br />
       <input type="submit" name="submit" />
     </form>
+    <a href="view-student.html" target="_blank">View Student List</a>
 
     <script src="addStudent.js"></script>
   </body>

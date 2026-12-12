@@ -28,3 +28,7 @@ async function handleSubmit(event) {
     console.log("error is comming while adding student " + error);
   }
 }
+
+function viewStudent() {
+  window.location.href = "view-student.html";
+}
