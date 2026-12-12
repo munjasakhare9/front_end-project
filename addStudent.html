@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="addStudent.css" />
+  </head>
+  <body>
+    <h1>Add Student</h1>
+
+    <!-- action="http://localhost:9500/addStudent" method="post" -->
+    <form onsubmit="handleSubmit(event)">
+      <label for="name">Name : </label>
+      <input type="text" name="name" placeholder="Enter your name" id="name" />
+
+      <br /><br />
+      <label for="city">City : </label>
+      <input type="text" name="city" placeholder="Enter your city" id="city" />
+
+      <br /><br />
+      <label for="percentage">Percentage : </label>
+      <input
+        type="text"
+        name="percentage"
+        placeholder="Enter your percentage"
+        id="percentage"
+      />
+      <br /><br />
+      <input type="submit" name="submit" />
+    </form>
+
+    <script src="addStudent.js"></script>
+  </body>
+</html>

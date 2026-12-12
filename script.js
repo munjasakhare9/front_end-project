@@ -1,26 +1,29 @@
+function redirectToViewStudent() {
+  window.location.href = "view-student.html";
+}
 
-document.addEventListener("DOMContentLoaded", function () {
-  const apiUrl = "http://localhost:9500/getAll";
-  const tableBody = document.getElementById("tableBody");
+function redirectToaddStudent() {
+  window.location.href = "addStudent.html";
+}
+document.getElementById("year").textContent = new Date().getFullYear();
 
-  fetch(apiUrl)
-    .then((response) => response.json())
-    .then((data) => {
-      data.forEach((students) => {
-        // Create a new table row
-        const row = document.createElement("tr");
-
-        row.innerHTML = `
-          <td>${students.id}</td>
-          <td>${students.name}</td>
-          <td>${students.city}</td>
-          <td>${students.percentage}</td>
-        `;
-
-        tableBody.appendChild(row);
-      });
-    })
-    .catch((error) => {
-      console.log("Error while API calling:", error);
-    });
+document.querySelector(".action-grid").addEventListener("click", (e) => {
+  const btn = e.target.closest(".action-btn");
+  if (!btn) return;
+  const action = btn.dataset.action;
+  // route to your existing handlers, e.g.:
+  switch (action) {
+    case "add":
+      redirectToaddStudent();
+      break;
+    case "view":
+      redirectToViewStudent();
+      break;
+    case "update":
+      /* ... */ break;
+    case "delete":
+      /* ... */ break;
+    case "find":
+      /* ... */ break;
+  }
 });

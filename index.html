@@ -3,24 +3,89 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Student Data</title>
+    <meta
+      name="description"
+      content="A simple student management system to add, view, update, delete, and find students."
+    />
+    <title>Student Management System</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <h1 id="tname">Student Data</h1>
+    <header class="page-header">
+      <h1>Student Management System</h1>
+      <p class="subtitle">Manage your student records in one place.</p>
+    </header>
 
-    <table>
-      <thead>
-        <tr>
-          <th>Id</th>
-          <th>name</th>
-          <th>city</th>
-          <th>percenatge</th>
-        </tr>
-      </thead>
+    <main class="page-main">
+      <nav class="action-grid" aria-label="Student actions">
+        <button
+          type="button"
+          class="action-btn"
+          data-action="add"
+          aria-label="Add a new student"
+          onclick="redirectToaddStudent()"
+        >
+          <span class="action-icon" aria-hidden="true">➕</span>
+          <span class="action-label">Add Student</span>
+        </button>
 
-      <tbody id="tableBody"></tbody>
-    </table>
+        <button
+          type="button"
+          class="action-btn"
+          data-action="view"
+          aria-label="View all students"
+        >
+          <span class="action-icon" aria-hidden="true">📋</span>
+          <span class="action-label">View Students</span>
+        </button>
+
+        <button
+          type="button"
+          class="action-btn"
+          data-action="update"
+          aria-label="Update a student"
+        >
+          <span class="action-icon" aria-hidden="true">✏️</span>
+          <span class="action-label">Update Student</span>
+        </button>
+
+        <button
+          type="button"
+          class="action-btn"
+          data-action="delete"
+          aria-label="Delete a student"
+        >
+          <span class="action-icon" aria-hidden="true">🗑️</span>
+          <span class="action-label">Delete Student</span>
+        </button>
+
+        <button
+          type="button"
+          class="action-btn"
+          data-action="find"
+          aria-label="Find a student"
+        >
+          <span class="action-icon" aria-hidden="true">🔍</span>
+          <span class="action-label">Find Student</span>
+        </button>
+      </nav>
+
+      <section class="view-section" aria-labelledby="view-heading">
+        <h2 id="view-heading" class="visually-hidden">View students</h2>
+        <button
+          type="button"
+          class="primary-btn"
+          onclick="redirectToViewStudent()"
+        >
+          View Student List →
+        </button>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <p>&copy; <span id="year"></span> Student Management System</p>
+    </footer>
+
     <script src="script.js"></script>
   </body>
 </html>
