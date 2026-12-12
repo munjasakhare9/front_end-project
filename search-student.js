@@ -1,38 +1,26 @@
 document.addEventListener("DOMContentLoaded", () => {
-  console.log("JavaScript loaded successfully!");
-
   const search = document.getElementById("search");
   const tableBody = document.getElementById("tableBody");
 
-  //   if (!search || !tableBody) {
-  //     console.error("Search input or tableBody not found!");
-  //     return;
-  //   }
-
   async function searchStudent() {
-    const searchValue = search.value.trim();
-
-    // console.log("Searching for:", searchValue);
-
-    if (!searchValue) {
-      tableBody.innerHTML = "";
-      return;
-    }
-
     try {
+      const searchValue = search.value.trim();
+
+      // Clear table if search is empty
+      if (!searchValue) {
+        tableBody.innerHTML = "";
+        return;
+      }
+
       const response = await fetch(
-        `http://localhost:9500/search/${encodeURIComponent(searchValue)}`,
+        "http://localhost:9500/search/" + encodeURIComponent(searchValue),
       );
 
-      console.log("API Status:", response.status);
-
       if (!response.ok) {
-        throw new Error("API request failed: " + response.status);
+        throw new Error("Failed to fetch students");
       }
 
       const students = await response.json();
-
-      console.log("Students received:", students);
 
       tableBody.innerHTML = "";
 
@@ -49,7 +37,7 @@ document.addEventListener("DOMContentLoaded", () => {
         tableBody.appendChild(row);
       });
     } catch (error) {
-      console.error("Search error:", error);
+      console.error("Error fetching students:", error);
     }
   }
 
